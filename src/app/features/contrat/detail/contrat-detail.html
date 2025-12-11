@@ -1,0 +1,17 @@
+<h2>Détail du contrat</h2>
+
+<div *ngIf="contrat" class="detail-card">
+  <p><strong>Stagiaire ID:</strong> {{contrat.stagiaireId}}</p>
+  <p><strong>Type:</strong> {{contrat.type}}</p>
+  <p><strong>Date début:</strong> {{contrat.dateDebut}}</p>
+  <p><strong>Date fin:</strong> {{contrat.dateFin}}</p>
+
+  <div class="actions">
+    <button mat-button color="accent" [routerLink]="['edit', contrat.id]">
+      <span class="material-icons">edit</span> Éditer
+    </button>
+    <button mat-button color="warn" (click)="delete()">
+      <span class="material-icons">delete</span> Supprimer
+    </button>
+  </div>
+</div>

@@ -1,0 +1,109 @@
+<div class="dashboard">
+
+  <h2>Tableau de bord</h2>
+
+  <!-- Cartes statistiques -->
+  <div class="cards">
+  <mat-card class="card" routerLinkActive="active" [routerLink]="'/stagiaires'">
+    <h3>Stagiaires</h3>
+    <p>{{ nbStagiaires ?? '...' }}</p>
+  </mat-card>
+
+  <mat-card class="card" routerLinkActive="active" [routerLink]="'/contrats'">
+    <h3>Contrats</h3>
+    <p>{{ nbContrats ?? '...' }}</p>
+  </mat-card>
+
+  <mat-card class="card" routerLinkActive="active" [routerLink]="'/affectations'">
+    <h3>Affectations</h3>
+    <p>{{ nbAffectations ?? '...' }}</p>
+  </mat-card>
+
+  <mat-card class="card" routerLinkActive="active" [routerLink]="'/evaluations'">
+    <h3>Évaluations</h3>
+    <p>{{ nbEvaluations ?? '...' }}</p>
+  </mat-card>
+
+  <mat-card class="card" routerLinkActive="active" [routerLink]="'/bilans'">
+    <h3>Bilans validés</h3>
+    <p>{{ nbBilansValides ?? '...' }}</p>
+  </mat-card>
+</div>
+
+
+  <!-- Graphiques -->
+  <div class="charts">
+    <div class="chart-card">
+      <h3>Bilans validés par stagiaire</h3>
+      <canvas baseChart
+              [data]="chartBilansData"
+              [options]="chartOptions"
+              chartType="bar">
+      </canvas>
+    </div>
+
+    <div class="chart-card">
+      <h3>Moyennes des critères</h3>
+      <canvas baseChart
+              [data]="chartMoyennesData"
+              [options]="chartOptions"
+              chartType="bar">
+      </canvas>
+    </div>
+  </div>
+
+  <!-- Derniers stagiaires et contrats -->
+  <div class="tables">
+    <div class="table-card">
+      <h3>Derniers stagiaires</h3>
+      <table mat-table [dataSource]="recentStagiaires" class="mat-elevation-z8">
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef>ID</th>
+          <td mat-cell *matCellDef="let element">{{ element.id }}</td>
+        </ng-container>
+        <ng-container matColumnDef="nom">
+          <th mat-header-cell *matHeaderCellDef>Nom</th>
+          <td mat-cell *matCellDef="let element">{{ element.nom }}</td>
+        </ng-container>
+        <ng-container matColumnDef="email">
+          <th mat-header-cell *matHeaderCellDef>Email</th>
+          <td mat-cell *matCellDef="let element">{{ element.email }}</td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="['id','nom','email']"></tr>
+        <tr mat-row *matRowDef="let row; columns: ['id','nom','email']"></tr>
+      </table>
+    </div>
+
+    <div class="table-card">
+      <h3>Derniers contrats</h3>
+      <table mat-table [dataSource]="recentContrats" class="mat-elevation-z8">
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef>ID</th>
+          <td mat-cell *matCellDef="let element">{{ element.id }}</td>
+        </ng-container>
+        <ng-container matColumnDef="type">
+          <th mat-header-cell *matHeaderCellDef>Type</th>
+          <td mat-cell *matCellDef="let element">{{ element.type }}</td>
+        </ng-container>
+        <ng-container matColumnDef="stagiaireId">
+          <th mat-header-cell *matHeaderCellDef>Stagiaire ID</th>
+          <td mat-cell *matCellDef="let element">{{ element.stagiaireId }}</td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="['id','type','stagiaireId']"></tr>
+        <tr mat-row *matRowDef="let row; columns: ['id','type','stagiaireId']"></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Notifications récentes -->
+  <div class="notifications">
+    <h3>Notifications récentes</h3>
+    <ul>
+      <li *ngFor="let note of notifications">
+        <i class="material-icons">notification_important</i>
+        {{ note }}
+      </li>
+    </ul>
+  </div>
+
+</div>

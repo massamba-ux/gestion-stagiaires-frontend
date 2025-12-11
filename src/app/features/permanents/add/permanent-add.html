@@ -1,0 +1,39 @@
+<div class="add-card">
+  <h2>{{ isEdit ? 'Éditer' : 'Ajouter' }} un permanent</h2>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <mat-form-field appearance="outline">
+      <mat-label>Nom</mat-label>
+      <input matInput formControlName="nom" placeholder="Entrez le nom"/>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Prénom</mat-label>
+      <input matInput formControlName="prenom" placeholder="Entrez le prénom"/>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Email</mat-label>
+      <input matInput type="email" formControlName="email" placeholder="exemple@mail.com"/>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Téléphone</mat-label>
+      <input matInput formControlName="telephone" placeholder="+221 77 000 0000"/>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Rôle</mat-label>
+      <input matInput formControlName="role" placeholder="Ex: Administrateur"/>
+    </mat-form-field>
+
+    <div class="form-actions">
+      <button mat-raised-button color="primary" type="submit">
+        {{ isEdit ? 'Mettre à jour' : 'Ajouter' }}
+      </button>
+      <button mat-raised-button color="warn" type="button" routerLink="/permanents">
+        Annuler
+      </button>
+    </div>
+  </form>
+</div>

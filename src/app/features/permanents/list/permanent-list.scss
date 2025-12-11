@@ -1,0 +1,126 @@
+.list-card {
+  max-width: 900px;
+  margin: 2rem auto;
+  background: #fff;
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+
+  h2 {
+    text-align: center;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #1a237e;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+    &::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      margin: 6px auto 0;
+      background: linear-gradient(90deg, #1a237e, #3949ab);
+      border-radius: 2px;
+    }
+  }
+
+  .badges-expl {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+
+    .badge {
+      padding: 0.35rem 0.7rem;
+      border-radius: 12px;
+      color: #fff;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      font-size: 0.8rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transition: all 0.3s ease;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      }
+
+      &.role-admin { background: #d32f2f; }
+      &.role-user { background: #1976d2; }
+      &.role-manager { background: #388e3c; }
+    }
+  }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1rem;
+
+    button {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 600;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+
+      .material-icons { font-size: 18px; }
+
+      &:hover { transform: translateY(-2px); }
+    }
+  }
+
+  .search-field {
+    width: 100%;
+    margin-bottom: 1rem;
+    mat-label { font-weight: 500; color: #555; }
+  }
+
+  table {
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+
+    th.mat-header-cell {
+      background: linear-gradient(90deg, #1a237e, #3949ab);
+      color: #fff;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    td.mat-cell {
+      padding: 0.75rem 1rem;
+      font-size: 0.95rem;
+      transition: background 0.3s, transform 0.2s;
+
+      &:hover { 
+        background: rgba(26,35,126,0.05); 
+        transform: scale(1.02);
+      }
+    }
+
+    tr.mat-row:hover { cursor: pointer; }
+  }
+
+  mat-paginator {
+    margin-top: 1rem;
+    border-radius: 14px;
+    padding: 0.5rem 1rem;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+
+    &:hover { transform: translateY(-2px); }
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .list-card { padding: 1rem; }
+  th.mat-header-cell, td.mat-cell { font-size: 0.85rem; }
+  button { font-size: 0.9rem; padding: 0.35rem 0.7rem; }
+}

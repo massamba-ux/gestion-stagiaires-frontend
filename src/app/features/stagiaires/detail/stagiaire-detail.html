@@ -1,0 +1,24 @@
+<h2>Détail du stagiaire</h2>
+
+<div class="detail-card" *ngIf="stagiaire">
+  <div class="info">
+    <p><strong>Nom:</strong> {{ stagiaire.nom }}</p>
+    <p><strong>Prénom:</strong> {{ stagiaire.prenom }}</p>
+    <p><strong>Email:</strong> {{ stagiaire.email }}</p>
+    <p><strong>Téléphone:</strong> {{ stagiaire.telephone }}</p>
+    <p><strong>Date début:</strong> {{ stagiaire.dateDebut }}</p>
+    <p><strong>Date fin:</strong> {{ stagiaire.dateFin }}</p>
+  </div>
+
+  <div class="actions">
+    <button mat-raised-button color="primary" (click)="edit()">
+      <span class="material-icons">edit</span> Éditer
+    </button>
+    <button mat-raised-button color="warn" (click)="delete()">
+      <span class="material-icons">delete</span> Supprimer
+    </button>
+    <button mat-stroked-button routerLink="/stagiaires">
+      <span class="material-icons">arrow_back</span> Retour
+    </button>
+  </div>
+</div>

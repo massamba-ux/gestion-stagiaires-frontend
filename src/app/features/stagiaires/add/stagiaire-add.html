@@ -1,0 +1,60 @@
+<app-back-button></app-back-button>
+
+<h2>{{ isEdit ? 'Éditer' : 'Ajouter' }} un stagiaire</h2>
+
+<div class="form-card">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+    <mat-form-field appearance="outline">
+      <mat-label>Nom</mat-label>
+      <input matInput formControlName="nom">
+      <mat-error *ngIf="form.get('nom')?.invalid && form.get('nom')?.touched">
+        Nom requis
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Prénom</mat-label>
+      <input matInput formControlName="prenom">
+      <mat-error *ngIf="form.get('prenom')?.invalid && form.get('prenom')?.touched">
+        Prénom requis
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email" type="email">
+      <mat-error *ngIf="form.get('email')?.invalid && form.get('email')?.touched">
+        Email invalide
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Téléphone</mat-label>
+      <input matInput formControlName="telephone">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Date début</mat-label>
+      <input matInput type="date" formControlName="dateDebut">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Date fin</mat-label>
+      <input matInput type="date" formControlName="dateFin">
+    </mat-form-field>
+
+    <div class="form-actions">
+      <button mat-raised-button color="primary" type="submit">
+        <span class="material-icons">save</span>
+        {{ isEdit ? 'Mettre à jour' : 'Ajouter' }}
+      </button>
+
+      <button mat-stroked-button color="warn" routerLink="/stagiaires">
+        <span class="material-icons">arrow_back</span>
+        Retour
+      </button>
+    </div>
+
+  </form>
+</div>

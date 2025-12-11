@@ -1,0 +1,26 @@
+/* HEADER PAGE */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.badges {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.add-btn {
+  height: 42px;
+  font-weight: 600;
+}
+
+/* SEARCH FIELD FULL WIDTH */
+.search-field {
+  width: 100%;
+  margin: 15px 0;
+}

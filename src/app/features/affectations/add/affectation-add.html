@@ -1,0 +1,39 @@
+<h2>{{ isEdit ? 'Éditer' : 'Ajouter' }} une affectation</h2>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+  <mat-form-field appearance="outline">
+    <mat-label>Stagiaire</mat-label>
+    <input matInput type="number" formControlName="stagiaireId" placeholder="ID du stagiaire">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Contrat</mat-label>
+    <input matInput type="number" formControlName="contratId" placeholder="ID du contrat">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Service</mat-label>
+    <input matInput type="number" formControlName="serviceId" placeholder="ID du service">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Chef de service</mat-label>
+    <input matInput type="number" formControlName="chefServiceId" placeholder="ID du chef de service">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Date début</mat-label>
+    <input matInput type="date" formControlName="dateDebut">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Date fin</mat-label>
+    <input matInput type="date" formControlName="dateFin">
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" type="submit">
+    {{ isEdit ? 'Mettre à jour' : 'Ajouter' }}
+  </button>
+
+</form>

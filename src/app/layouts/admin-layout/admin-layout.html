@@ -1,0 +1,83 @@
+<div class="admin-layout">
+
+  <!-- Overlay mobile -->
+  <div class="overlay" *ngIf="collapsed" (click)="toggleSidebar()"></div>
+
+ <div class="admin-layout"
+     (touchstart)="onTouchStart($event)"
+     (touchmove)="onTouchMove($event)"
+     (touchend)="onTouchEnd()">
+
+  <!-- Sidebar -->
+  <div class="sidebar" [class.open]="sidebarOpenMobile" [class.collapsed]="collapsed">
+    <div class="logo">
+      <img src="assets/logo.svg" alt="Logo">
+      <span class="label">ADMIN</span>
+    </div>
+
+    <app-back-button></app-back-button>
+
+    <nav class="menu">
+
+
+  <a routerLink="/dashboard"
+     routerLinkActive="active"
+     [routerLinkActiveOptions]="{ exact: true }">
+     <i class="material-icons">dashboard</i>
+     <span class="label">Dashboard</span>    
+  </a>
+
+  <a routerLink="/stagiaires"
+     routerLinkActive="active"
+     [routerLinkActiveOptions]="{ exact: true }">
+     <i class="material-icons">badge</i>
+     <span class="label">Stagiaires</span>
+  </a>
+
+  <a routerLink="/contrats"
+     routerLinkActive="active"
+     [routerLinkActiveOptions]="{ exact: true }">
+     <i class="material-icons">folder</i>
+     <span class="label">Contrats</span>
+  </a>
+
+  <a routerLink="/affectations"
+     routerLinkActive="active"
+     [routerLinkActiveOptions]="{ exact: true }">
+     <i class="material-icons">assignment</i>
+     <span class="label">Affectations</span>
+  </a>
+
+  <a routerLink="/evaluations"
+     routerLinkActive="active"
+     [routerLinkActiveOptions]="{ exact: true }">
+     <i class="material-icons">check_circle</i>
+     <span class="label">Évaluations</span>
+  </a>
+
+  <a routerLink="/bilans"
+     routerLinkActive="active"
+     [routerLinkActiveOptions]="{ exact: true }">
+     <i class="material-icons">assignment_turned_in</i>
+     <span class="label">Bilans</span>
+  </a>
+
+</nav>
+
+  </div>
+
+  <!-- Main -->
+  <div class="main" [class.blur]="sidebarOpenMobile">
+    <header class="header">
+      <div class="left">
+        <span class="toggle-btn material-icons" (click)="toggleSidebar()">menu</span>
+        <h1>Dashboard</h1>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+
+</div>

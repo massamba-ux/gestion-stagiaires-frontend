@@ -1,0 +1,32 @@
+
+
+h2 {
+  font-size: 2rem;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  max-width: 400px;
+
+  mat-form-field {
+    width: 100%;
+    margin-bottom: 1rem;
+
+    input {
+      padding: 0.5rem;
+    }
+  }
+
+  button {
+    align-self: flex-end;
+    background-color: #3f51b5;
+    color: white;
+
+    &:hover {
+      background-color: #303f9f;
+    }
+  }
+}

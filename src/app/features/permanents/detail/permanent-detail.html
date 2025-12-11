@@ -1,0 +1,23 @@
+<div class="detail-card" *ngIf="permanent">
+  <h2>Détail du permanent</h2>
+
+  <div class="badges">
+    <span class="badge" [ngClass]="'role-' + permanent.role.toLowerCase()">{{ permanent.role }}</span>
+  </div>
+
+  <div class="info">
+    <p><strong>Nom:</strong> {{ permanent.nom }}</p>
+    <p><strong>Prénom:</strong> {{ permanent.prenom }}</p>
+    <p><strong>Email:</strong> {{ permanent.email }}</p>
+    <p><strong>Téléphone:</strong> {{ permanent.telephone }}</p>
+  </div>
+
+  <div class="actions">
+    <button mat-raised-button color="primary" (click)="edit()">
+      <span class="material-icons">edit</span> Éditer
+    </button>
+    <button mat-raised-button color="warn" (click)="delete()">
+      <span class="material-icons">delete</span> Supprimer
+    </button>
+  </div>
+</div>

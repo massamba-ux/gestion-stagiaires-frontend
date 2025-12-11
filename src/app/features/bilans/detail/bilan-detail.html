@@ -1,0 +1,13 @@
+   <h2>Bilan final du stagiaire {{bilan?.stagiaireId}}</h2>
+
+    <div *ngIf="bilan">
+      <p>Qualité: {{bilan.moyenneQualite}}</p>
+      <p>Autonomie: {{bilan.moyenneAutonomie}}</p>
+      <p>Esprit d'équipe: {{bilan.moyenneEspritEquipe}}</p>
+      <p>Commentaire global: {{bilan.commentaireGlobal}}</p>
+      <p>Validé par le chef de service: {{bilan.valideChefService ? 'Oui' : 'Non'}}</p>
+      <p>Validé par le chef de département: {{bilan.valideChefDepartement ? 'Oui' : 'Non'}}</p>
+
+      <button mat-raised-button color="primary" *ngIf="!bilan.valideChefService" (click)="validate('chefService')">Valider CS</button>
+      <button mat-raised-button color="accent" *ngIf="!bilan.valideChefDepartement" (click)="validate('chefDepartement')">Valider CD</button>
+    </div>

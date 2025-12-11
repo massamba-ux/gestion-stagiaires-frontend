@@ -1,0 +1,30 @@
+<h2>Détail de l'affectation</h2>
+
+<div class="detail-container" *ngIf="affectation">
+
+  <!-- Badges de rôle (si tu veux les afficher — optionnels) -->
+  <div class="badge-container">
+    <span class="badge role-admin">Admin</span>
+    <span class="badge role-user">User</span>
+    <span class="badge role-manager">Manager</span>
+  </div>
+
+  <p><strong>Stagiaire ID :</strong> {{ affectation.stagiaireId }}</p>
+  <p><strong>Contrat ID :</strong> {{ affectation.contratId }}</p>
+  <p><strong>Service ID :</strong> {{ affectation.serviceId }}</p>
+  <p><strong>Chef Service ID :</strong> {{ affectation.chefServiceId }}</p>
+  <p><strong>Date début :</strong> {{ affectation.dateDebut }}</p>
+  <p><strong>Date fin :</strong> {{ affectation.dateFin }}</p>
+
+  <div class="action-buttons">
+    <button mat-button class="mat-primary">
+      <span class="material-icons">edit</span>
+      Éditer
+    </button>
+
+    <button mat-button class="mat-warn">
+      <span class="material-icons">delete</span>
+      Supprimer
+    </button>
+  </div>
+</div>

@@ -1,0 +1,15 @@
+.header {
+  height: 60px;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+
+  .title {
+    font-size: 1.3rem;
+    color: #1a237e;
+    font-weight: 600;
+  }
+}

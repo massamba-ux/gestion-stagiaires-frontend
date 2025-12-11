@@ -1,0 +1,49 @@
+<h2>Bilans finaux</h2>
+
+<span class="badge role-admin">Admin</span>
+<span class="badge role-user">User</span>
+<span class="badge role-manager">Manager</span>
+
+<table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+  <ng-container matColumnDef="stagiaireId">
+    <th mat-header-cell *matHeaderCellDef>Stagiaire</th>
+    <td mat-cell *matCellDef="let element">{{element.stagiaireId}}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="moyenneQualite">
+    <th mat-header-cell *matHeaderCellDef>Qualité</th>
+    <td mat-cell *matCellDef="let element">{{element.moyenneQualite}}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="moyenneAutonomie">
+    <th mat-header-cell *matHeaderCellDef>Autonomie</th>
+    <td mat-cell *matCellDef="let element">{{element.moyenneAutonomie}}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="moyenneEspritEquipe">
+    <th mat-header-cell *matHeaderCellDef>Esprit d'équipe</th>
+    <td mat-cell *matCellDef="let element">{{element.moyenneEspritEquipe}}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="valideChefService">
+    <th mat-header-cell *matHeaderCellDef>Validé CS</th>
+    <td mat-cell *matCellDef="let element">{{element.valideChefService ? 'Oui' : 'Non'}}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="valideChefDepartement">
+    <th mat-header-cell *matHeaderCellDef>Validé CD</th>
+    <td mat-cell *matCellDef="let element">{{element.valideChefDepartement ? 'Oui' : 'Non'}}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef>Actions</th>
+    <td mat-cell *matCellDef="let element">
+      <button mat-button color="primary" [routerLink]="[element.id]">Voir</button>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>
+
+<mat-paginator [pageSize]="5" showFirstLastButtons></mat-paginator>

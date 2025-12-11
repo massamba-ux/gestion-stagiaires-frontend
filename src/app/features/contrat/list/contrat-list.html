@@ -1,0 +1,50 @@
+<h2>Contrats</h2>
+
+<button mat-raised-button color="primary" routerLink="add">Ajouter un contrat</button>
+
+<mat-form-field appearance="outline" style="width:100%; margin:10px 0;">
+  <mat-label>Rechercher</mat-label>
+  <input matInput [(ngModel)]="filterValue" (ngModelChange)="applyFilter()" placeholder="Stagiaire / Type">
+</mat-form-field>
+
+<table mat-table [dataSource]="dataSource" class="mat-elevation-z8" matSort>
+
+  <!-- Stagiaire -->
+  <ng-container matColumnDef="stagiaireId">
+    <th mat-header-cell *matHeaderCellDef>Stagiaire ID</th>
+    <td mat-cell *matCellDef="let element">{{element.stagiaireId}}</td>
+  </ng-container>
+
+  <!-- Type -->
+  <ng-container matColumnDef="type">
+    <th mat-header-cell *matHeaderCellDef>Type</th>
+    <td mat-cell *matCellDef="let element">{{element.type}}</td>
+  </ng-container>
+
+  <!-- Date début -->
+  <ng-container matColumnDef="dateDebut">
+    <th mat-header-cell *matHeaderCellDef>Date début</th>
+    <td mat-cell *matCellDef="let element">{{element.dateDebut}}</td>
+  </ng-container>
+
+  <!-- Date fin -->
+  <ng-container matColumnDef="dateFin">
+    <th mat-header-cell *matHeaderCellDef>Date fin</th>
+    <td mat-cell *matCellDef="let element">{{element.dateFin}}</td>
+  </ng-container>
+
+  <!-- Actions -->
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef>Actions</th>
+    <td mat-cell *matCellDef="let element">
+      <button mat-button color="accent" [routerLink]="['edit', element.id]">Éditer</button>
+      <button mat-button color="warn" (click)="delete(element.id)">Supprimer</button>
+      <button mat-button [routerLink]="[element.id]">Voir</button>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>
+
+<mat-paginator [pageSize]="5" showFirstLastButtons></mat-paginator>

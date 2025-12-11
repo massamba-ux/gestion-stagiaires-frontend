@@ -1,0 +1,56 @@
+<h2>Évaluations</h2>
+
+<button mat-raised-button color="primary" routerLink="add">Ajouter une évaluation</button>
+
+<mat-form-field appearance="outline" style="width:100%; margin:10px 0;">
+  <mat-label>Rechercher</mat-label>
+  <input matInput [(ngModel)]="filterValue" (ngModelChange)="applyFilter()" placeholder="Stagiaire / Mois">
+</mat-form-field>
+
+<table mat-table [dataSource]="dataSource" class="mat-elevation-z8" matSort>
+
+  <!-- Affectation -->
+  <ng-container matColumnDef="affectationId">
+    <th mat-header-cell *matHeaderCellDef>Affectation</th>
+    <td mat-cell *matCellDef="let element">{{element.affectationId}}</td>
+  </ng-container>
+
+  <!-- Mois -->
+  <ng-container matColumnDef="mois">
+    <th mat-header-cell *matHeaderCellDef>Mois</th>
+    <td mat-cell *matCellDef="let element">{{element.mois}}</td>
+  </ng-container>
+
+  <!-- Qualité -->
+  <ng-container matColumnDef="qualite">
+    <th mat-header-cell *matHeaderCellDef>Qualité</th>
+    <td mat-cell *matCellDef="let element">{{element.qualite}}</td>
+  </ng-container>
+
+  <!-- Autonomie -->
+  <ng-container matColumnDef="autonomie">
+    <th mat-header-cell *matHeaderCellDef>Autonomie</th>
+    <td mat-cell *matCellDef="let element">{{element.autonomie}}</td>
+  </ng-container>
+
+  <!-- Esprit d'équipe -->
+  <ng-container matColumnDef="espritEquipe">
+    <th mat-header-cell *matHeaderCellDef>Esprit d'équipe</th>
+    <td mat-cell *matCellDef="let element">{{element.espritEquipe}}</td>
+  </ng-container>
+
+  <!-- Actions -->
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef>Actions</th>
+    <td mat-cell *matCellDef="let element">
+      <button mat-button color="accent" [routerLink]="['edit', element.id]">Éditer</button>
+      <button mat-button color="warn" (click)="delete(element.id)">Supprimer</button>
+      <button mat-button [routerLink]="[element.id]">Voir</button>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>
+
+<mat-paginator [pageSize]="5" showFirstLastButtons></mat-paginator>

@@ -1,0 +1,79 @@
+/* -----------------------------
+   DETAIL (DetailComponent)
+   ----------------------------- */
+
+.detail-container {
+  max-width: 700px;
+  margin: 0 auto 2rem;
+  background: #fff;
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+
+  .badge-container {
+    margin-bottom: 1rem;
+
+    .badge {
+      margin-right: 0.4rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+  }
+
+  p {
+    font-size: 1rem;
+    margin: 0.6rem 0;
+    line-height: 1.6;
+    color: #333;
+
+    strong {
+      color: #1a237e;
+    }
+  }
+
+  .action-buttons {
+    margin-top: 1.5rem;
+
+    button {
+      margin-right: 0.5rem;
+      font-weight: 500;
+      border-radius: 14px;
+      padding: 0.6rem 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.3s ease;
+
+      .material-icons {
+        font-size: 1.2rem;
+      }
+
+      &.mat-primary {
+        background: #1a237e;
+        color: #fff;
+
+        &:hover {
+          background: #303f9f;
+          transform: translateY(-2px);
+        }
+      }
+
+      &.mat-warn {
+        background: #d32f2f;
+        color: #fff;
+
+        &:hover {
+          background: #b71c1c;
+          transform: translateY(-2px);
+        }
+      }
+    }
+  }
+}

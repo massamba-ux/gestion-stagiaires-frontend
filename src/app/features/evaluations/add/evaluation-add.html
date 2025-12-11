@@ -1,0 +1,41 @@
+<div class="form-card evaluation-card">
+  <h2>{{isEdit ? 'Éditer' : 'Ajouter'}} une évaluation</h2>
+  
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+    <mat-form-field appearance="outline">
+      <mat-label>Affectation ID</mat-label>
+      <input matInput type="number" formControlName="affectationId">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Mois (YYYY-MM)</mat-label>
+      <input matInput type="month" formControlName="mois">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Qualité (0-20)</mat-label>
+      <input matInput type="number" formControlName="qualite">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Autonomie (0-20)</mat-label>
+      <input matInput type="number" formControlName="autonomie">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Esprit d'équipe (0-20)</mat-label>
+      <input matInput type="number" formControlName="espritEquipe">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Commentaire</mat-label>
+      <textarea matInput formControlName="commentaire"></textarea>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" type="submit">
+      {{isEdit ? 'Mettre à jour' : 'Ajouter'}}
+    </button>
+
+  </form>
+</div>

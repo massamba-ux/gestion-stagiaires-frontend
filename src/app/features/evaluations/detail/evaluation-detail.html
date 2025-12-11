@@ -1,0 +1,27 @@
+<div class="detail-card evaluation-detail">
+  <h2>Détail de l'évaluation</h2>
+
+  <div class="badges">
+    <span class="badge role-admin">Admin</span>
+    <span class="badge role-user">User</span>
+    <span class="badge role-manager">Manager</span>
+  </div>
+
+  <div *ngIf="evaluation" class="info">
+    <p>Affectation ID: <strong>{{evaluation.affectationId}}</strong></p>
+    <p>Mois: <strong>{{evaluation.mois}}</strong></p>
+    <p>Qualité: <strong>{{evaluation.qualite}}</strong></p>
+    <p>Autonomie: <strong>{{evaluation.autonomie}}</strong></p>
+    <p>Esprit d'équipe: <strong>{{evaluation.espritEquipe}}</strong></p>
+    <p>Commentaire: <strong>{{evaluation.commentaire}}</strong></p>
+  </div>
+
+  <div class="actions">
+    <button mat-button class="mat-accent">
+      <span class="material-icons">edit</span>Éditer
+    </button>
+    <button mat-button class="mat-warn">
+      <span class="material-icons">delete</span>Supprimer
+    </button>
+  </div>
+</div>

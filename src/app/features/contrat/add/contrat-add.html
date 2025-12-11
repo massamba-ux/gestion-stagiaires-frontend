@@ -1,0 +1,27 @@
+<h2>{{ isEdit ? 'Éditer' : 'Ajouter' }} un contrat</h2>
+
+<form [formGroup]="form" class="form-card" (ngSubmit)="onSubmit()">
+  <mat-form-field appearance="outline">
+    <mat-label>Stagiaire ID</mat-label>
+    <input matInput type="number" formControlName="stagiaireId">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Type</mat-label>
+    <input matInput formControlName="type">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Date début</mat-label>
+    <input matInput type="date" formControlName="dateDebut">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Date fin</mat-label>
+    <input matInput type="date" formControlName="dateFin">
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" type="submit">
+    {{ isEdit ? 'Mettre à jour' : 'Ajouter' }}
+  </button>
+</form>

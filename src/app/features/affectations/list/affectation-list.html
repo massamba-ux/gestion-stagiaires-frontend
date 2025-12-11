@@ -1,0 +1,73 @@
+<div class="page-header">
+  <h2>Affectations</h2>
+
+  <div class="badges">
+    <span class="badge role-admin">Admin</span>
+    <span class="badge role-user">User</span>
+    <span class="badge role-manager">Manager</span>
+  </div>
+
+  <button mat-raised-button color="primary" routerLink="add" class="add-btn">
+    Ajouter
+  </button>
+</div>
+
+<mat-form-field appearance="outline" class="search-field">
+  <mat-label>Rechercher</mat-label>
+  <input matInput [(ngModel)]="filterValue" (ngModelChange)="applyFilter()" placeholder="Stagiaire / Service">
+</mat-form-field>
+
+<table mat-table [dataSource]="dataSource" class="mat-elevation-z8" matSort>
+
+  <!-- STAGIAIRE -->
+  <ng-container matColumnDef="stagiaireId">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header>Stagiaire</th>
+    <td mat-cell *matCellDef="let element">{{element.stagiaireId}}</td>
+  </ng-container>
+
+  <!-- CONTRAT -->
+  <ng-container matColumnDef="contratId">
+    <th mat-header-cell *matHeaderCellDef>Contrat</th>
+    <td mat-cell *matCellDef="let element">{{element.contratId}}</td>
+  </ng-container>
+
+  <!-- SERVICE -->
+  <ng-container matColumnDef="serviceId">
+    <th mat-header-cell *matHeaderCellDef>Service</th>
+    <td mat-cell *matCellDef="let element">{{element.serviceId}}</td>
+  </ng-container>
+
+  <!-- CHEF SERVICE -->
+  <ng-container matColumnDef="chefServiceId">
+    <th mat-header-cell *matHeaderCellDef>Chef de service</th>
+    <td mat-cell *matCellDef="let element">{{element.chefServiceId}}</td>
+  </ng-container>
+
+  <!-- DATES -->
+  <ng-container matColumnDef="dateDebut">
+    <th mat-header-cell *matHeaderCellDef>Date début</th>
+    <td mat-cell *matCellDef="let element">{{element.dateDebut}}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="dateFin">
+    <th mat-header-cell *matHeaderCellDef>Date fin</th>
+    <td mat-cell *matCellDef="let element">{{element.dateFin}}</td>
+  </ng-container>
+
+  <!-- ACTIONS -->
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef>Actions</th>
+    <td mat-cell *matCellDef="let element">
+      <button mat-button color="accent" [routerLink]="['edit', element.id]">Éditer</button>
+      <button mat-button color="warn" (click)="delete(element.id)">Supprimer</button>
+      <button mat-button class="mat-info" [routerLink]="[element.id]">Voir</button>
+    </td>
+  </ng-container>
+
+  <!-- ROWS -->
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+</table>
+
+<mat-paginator [pageSize]="5" showFirstLastButtons></mat-paginator>

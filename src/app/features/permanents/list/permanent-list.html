@@ -1,0 +1,70 @@
+<div class="list-card">
+  <h2>Permanents</h2>
+
+  <div class="badges-expl">
+    <span class="badge role-admin">Admin</span>
+    <span class="badge role-user">User</span>
+    <span class="badge role-manager">Manager</span>
+  </div>
+
+  <div class="actions">
+    <button mat-raised-button color="primary" routerLink="add">
+      <span class="material-icons">add</span> Ajouter
+    </button>
+  </div>
+
+  <mat-form-field appearance="outline" class="search-field">
+    <mat-label>Rechercher</mat-label>
+    <input matInput [(ngModel)]="filterValue" (ngModelChange)="applyFilter()" placeholder="Nom, Prénom ou Email">
+  </mat-form-field>
+
+  <table mat-table [dataSource]="dataSource" class="mat-elevation-z8" matSort>
+
+    <!-- Nom -->
+    <ng-container matColumnDef="nom">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Nom</th>
+      <td mat-cell *matCellDef="let element">{{element.nom}}</td>
+    </ng-container>
+
+    <!-- Prénom -->
+    <ng-container matColumnDef="prenom">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Prénom</th>
+      <td mat-cell *matCellDef="let element">{{element.prenom}}</td>
+    </ng-container>
+
+    <!-- Email -->
+    <ng-container matColumnDef="email">
+      <th mat-header-cell *matHeaderCellDef>Email</th>
+      <td mat-cell *matCellDef="let element">{{element.email}}</td>
+    </ng-container>
+
+    <!-- Rôle -->
+    <ng-container matColumnDef="role">
+      <th mat-header-cell *matHeaderCellDef>Rôle</th>
+      <td mat-cell *matCellDef="let element">
+        <span class="badge" [ngClass]="'role-' + element.role.toLowerCase()">{{ element.role }}</span>
+      </td>
+    </ng-container>
+
+    <!-- Actions -->
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef>Actions</th>
+      <td mat-cell *matCellDef="let element">
+        <button mat-button color="accent" [routerLink]="['edit', element.id]">
+          <span class="material-icons">edit</span> Éditer
+        </button>
+        <button mat-button color="warn" (click)="delete(element.id)">
+          <span class="material-icons">delete</span> Supprimer
+        </button>
+        <button mat-button [routerLink]="[element.id]">
+          <span class="material-icons">visibility</span> Voir
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+
+  <mat-paginator [pageSize]="5" showFirstLastButtons></mat-paginator>
+</div>
